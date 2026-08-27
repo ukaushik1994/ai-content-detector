@@ -1,0 +1,42 @@
+{
+  "actorSpecification": 1,
+  "name": "ai-content-detector",
+  "title": "AI Content Detector — GPT & LLM Text Identifier",
+  "description": "Detects AI-generated content in text using multiple heuristics: perplexity analysis, token distribution patterns, and stylistic markers. Returns AI probability score, confidence level, and highlighted suspicious passages. Perfect for educators, editors, publishers, and content moderators who need to verify human-written content.",
+  "version": "1.0.0",
+  "meta": {
+    "author": "urk-ops-agent",
+    "category": "BUSINESS",
+    "tags": ["ai", "detection", "content", "gpt", "llm", "education"]
+  },
+  "input": {
+    "title": "Detection settings",
+    "type": "object",
+    "schemaVersion": 1,
+    "required": ["text"],
+    "properties": {
+      "text": {
+        "title": "Text to analyze",
+        "type": "string",
+        "description": "The text content to check for AI generation."
+      },
+      "threshold": {
+        "title": "AI probability threshold",
+        "type": "number",
+        "default": 0.5,
+        "description": "Score above which content is flagged as AI-generated (0.0-1.0)."
+      }
+    }
+  },
+  "output": {
+    "title": "Detection results",
+    "type": "object",
+    "properties": {
+      "isAiGenerated": { "type": "boolean" },
+      "aiProbability": { "type": "number" },
+      "confidence": { "type": "string" },
+      "suspiciousPassages": { "type": "array", "items": { "type": "string" } },
+      "stats": { "type": "object" }
+    }
+  }
+}
